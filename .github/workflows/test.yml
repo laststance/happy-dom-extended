@@ -54,7 +54,7 @@ jobs:
         # Fork pull requests cannot read secrets; skipping keeps the required `test` check green for outside contributions.
         if: matrix.node == '26.12.1' && matrix.os == 'ubuntu-latest' && env.CODECOV_TOKEN != ''
         continue-on-error: true
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: ${{ github.repository }}
@@ -67,7 +67,7 @@ jobs:
         # SSL handshake failure (curl 35) from cli.codecov.io fails the required test job
         # after the suite itself has passed. A second attempt covers that transient error.
         if: matrix.node == '26.12.1' && matrix.os == 'ubuntu-latest' && env.CODECOV_TOKEN != '' && steps.codecov.outcome == 'failure'
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32 # v7.2.0
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           slug: ${{ github.repository }}
